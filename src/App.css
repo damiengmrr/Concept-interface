@@ -1,0 +1,308 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.menu-lateral {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  background: var(--fond);
+  border-right: 1px solid var(--bordure);
+}
+
+.menu-lateral h2 {
+  margin: 0 8px 28px;
+  font-size: 18px;
+}
+
+.navigation-laterale, .menu-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+nav button {
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  min-height: 44px;
+}
+
+nav button.actif {
+  color: var(--bleu);
+  background: #edf3f8;
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+header, .filtres, .resume, .etat, .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header, .filtres, .resume {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.filtres {
+  padding: 16px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+}
+
+.filtres input, .filtres select {
+  border-radius: 6px;
+}
+
+.filtres input {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resume div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+}
+
+.resume strong {
+  font-size: 22px;
+}
+
+.en-ligne { color: var(--vert); }
+.hors-ligne { color: var(--horsligne); }
+.anomalie, .alerte { color: var(--rouge); }
+
+.titres, .ligne-equipement {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 90px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.titres {
+  background: var(--gris);
+  font-weight: bold;
+  border-radius: 6px 6px 0 0;
+}
+
+.equipement {
+  border-bottom: 1px solid var(--bordure);
+  background: var(--fond);
+}
+
+.equipement:hover {
+  background: #fafbfd;
+}
+
+.nom-equipement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 0;
+  border: 0;
+  background: transparent;
+}
+
+.etat, .actions {
+  gap: 5px;
+}
+
+.etat {
+  flex-wrap: wrap;
+}
+
+.point {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.alerte {
+  width: 100%;
+}
+
+.actions button {
+  width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  margin: 0 10px 12px;
+  background: var(--gris);
+  border-radius: 6px;
+}
+
+.bouton-menu, .menu-mobile, .menu-bas, .titre-mobile {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .menu-lateral, .titres {
+    display: none;
+  }
+
+  main {
+    padding: 16px 16px 90px;
+  }
+
+  .bouton-menu, .titre-mobile {
+    display: block;
+  }
+
+  .menu-mobile {
+    display: flex;
+    margin-bottom: 15px;
+  }
+
+  .filtres, .resume, .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resume {
+    gap: 10px;
+  }
+
+  .resume div, .valeur {
+    padding: 10px;
+    background: var(--gris);
+    border-radius: 6px;
+  }
+
+  .resume div {
+    border: 0;
+  }
+
+  .resume strong {
+    font-size: 19px;
+  }
+
+  .filtres input, .filtres select {
+    min-width: 0;
+  }
+
+  .equipement {
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .ligne-equipement {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nom-equipement {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .etat {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .type-equipement {
+    grid-column: 1 / 4;
+    grid-row: 2;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  .menu-bas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background: var(--fond);
+    border-top: 1px solid var(--bordure);
+  }
+
+  .menu-bas button {
+    text-align: center;
+    min-height: 48px;
+    padding: 6px;
+    border: 0;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  main {
+    padding: 16px 12px 88px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .filtres {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .filtres input {
+    grid-column: 1 / -1;
+  }
+
+  .filtres > button {
+    grid-column: 1 / -1;
+  }
+
+  .ligne-equipement {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .details {
+    gap: 8px;
+    padding: 12px;
+    margin: 0 8px 8px;
+    font-size: 14px;
+  }
+}

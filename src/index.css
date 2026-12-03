@@ -1,0 +1,54 @@
+:root {
+  --fond: #ffffff;
+  --texte: #222222;
+  --gris: #f3f4f5;
+  --bordure: #d7d9dc;
+  --vert: #207346;
+  --rouge: #a52c2c;
+  --bleu: #254b70;
+  --horsligne: #555;
+  --utilisation:
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--bordure);
+  background: var(--fond);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:enabled:hover {
+  background: var(--gris);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--bleu);
+  outline-offset: 2px;
+}
